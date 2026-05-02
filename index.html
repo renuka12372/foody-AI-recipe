@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Recipe Generator | AI-Powered Cooking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🍳</span>
+                <h1 class="logo-text">SmartCook</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn" id="darkModeBtn" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="food-shape shape-1">🍅</div>
+            <div class="food-shape shape-2">🥬</div>
+            <div class="food-shape shape-3">🧄</div>
+            <div class="food-shape shape-4">🌶️</div>
+            <div class="food-shape shape-5">🥕</div>
+            <div class="food-shape shape-6">🧅</div>
+        </div>
+        <div class="hero-content">
+            <h2 class="hero-title">Smart Recipe Generator</h2>
+            <p class="hero-tagline">Enter your ingredients and discover delicious recipes</p>
+            <button class="cta-btn" id="scrollToInput">
+                <span class="btn-icon">✨</span>
+                Get Started
+            </button>
+        </div>
+    </section>
+
+    <!-- Daily Featured Recipe -->
+    <section class="daily-recipe" id="dailyRecipe">
+        <div class="container">
+            <div class="daily-card">
+                <div class="daily-badge">📅 Recipe of the Day</div>
+                <div class="daily-content">
+                    <div class="daily-info">
+                        <h3 class="daily-title" id="dailyTitle">Loading...</h3>
+                        <p class="daily-desc" id="dailyDesc">Discover a new recipe every day!</p>
+                        <div class="daily-meta">
+                            <span class="meta-tag" id="dailyTime">⏱️ -- min</span>
+                            <span class="meta-tag" id="dailyDifficulty">📊 --</span>
+                            <span class="meta-tag" id="dailyCuisine">🍛 --</span>
+                        </div>
+                        <button class="daily-btn" id="makeDailyRecipe">Make This Recipe</button>
+                    </div>
+                    <div class="daily-image">
+                        <span class="food-emoji">🍛</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Input Section -->
+    <section class="input-section" id="inputSection">
+        <div class="container">
+            <div class="input-card">
+                <h3 class="section-title">🥘 Enter Your Ingredients</h3>
+                <p class="section-subtitle">Separate ingredients with commas (e.g., tomato, onion, paneer)</p>
+                
+                <div class="input-wrapper">
+                    <div class="input-container">
+                        <input 
+                            type="text" 
+                            id="ingredients" 
+                            class="form-input" 
+                            placeholder="Type ingredients (e.g., tomato, onion, chicken...)"
+                            autocomplete="off"
+                        >
+                        <div class="suggestions-dropdown" id="suggestionsDropdown"></div>
+                    </div>
+                    <button class="add-btn" id="addIngredientBtn">
+                        <span>+</span>
+                    </button>
+                </div>
+                
+                <!-- Ingredient Tags -->
+                <div class="ingredient-tags" id="ingredientTags">
+                    <!-- Tags will be added here -->
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="mealType" class="form-label">
+                            <span class="label-icon">🍴</span>
+                            Meal Type
+                        </label>
+                        <select id="mealType" class="form-select">
+                            <option value="any">Any</option>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="snack">Snack</option>
+                            <option value="dessert">Dessert</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dietary" class="form-label">
+                            <span class="label-icon">🥬</span>
+                            Dietary
+                        </label>
+                        <select id="dietary" class="form-select">
+                            <option value="none">None</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="gluten-free">Gluten-Free</option>
+                            <option value="dairy-free">Dairy-Free</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="submit-btn" id="generateRecipeBtn">
+                        <span class="btn-icon">🔍</span>
+                        Find Recipe
+                    </button>
+                    <button class="surprise-btn" id="surpriseBtn">
+                        <span class="btn-icon">🎲</span>
+                        Surprise Me
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="cooking-animation">
+                <div class="chef-hat">👨‍🍳</div>
+                <div class="cooking-pot">
+                    <div class="pot-base"></div>
+                    <div class="steam steam-1">💨</div>
+                    <div class="steam steam-2">💨</div>
+                    <div class="steam steam-3">💨</div>
+                </div>
+            </div>
+            <p class="loading-text">Finding the perfect recipe...</p>
+        </div>
+    </div>
+
+    <!-- Recipe Output -->
+    <section class="recipe-output" id="recipeOutput">
+        <div class="container">
+            <div class="recipe-card" id="recipeCard">
+                <button class="close-recipe-btn" id="closeRecipeBtn">×</button>
+                
+                <div class="recipe-header">
+                    <span class="cuisine-badge" id="cuisineType">Indian</span>
+                    <h3 class="recipe-title" id="recipeTitle">Recipe Title</h3>
+                    <p class="recipe-description" id="recipeDescription">Description</p>
+                </div>
+                
+                <div class="recipe-meta">
+                    <div class="meta-item">
+                        <span class="meta-icon">🍽️</span>
+                        <span class="meta-value" id="recipeMealType">Dinner</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">⏱️</span>
+                        <span class="meta-value" id="recipeTime">30 min</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">📊</span>
+                        <span class="meta-value" id="recipeDifficulty">Easy</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">👥</span>
+                        <span class="meta-value" id="recipeServings">2 servings</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">🔥</span>
+                        <span class="meta-value" id="recipeCalories">250 cal</span>
+                    </div>
+                </div>
+                
+                <div class="recipe-body">
+                    <div class="recipe-ingredients">
+                        <h4 class="recipe-subtitle">
+                            <span>🥗</span>
+                            Ingredients
+                        </h4>
+                        <ul class="ingredients-list" id="ingredientsList"></ul>
+                    </div>
+                    
+                    <div class="recipe-instructions">
+                        <h4 class="recipe-subtitle">
+                            <span>📝</span>
+                            Instructions
+                        </h4>
+                        <ol class="instructions-list" id="instructionsList"></ol>
+                    </div>
+                </div>
+                
+                <!-- Ingredient Swap Section -->
+                <div class="swap-section">
+                    <h4 class="recipe-subtitle">
+                        <span>🔄</span>
+                        Ingredient Swaps
+                    </h4>
+                    <div class="swap-grid" id="swapGrid">
+                        <!-- Swaps will be added here -->
+                    </div>
+                </div>
+                
+                <!-- Substitutes -->
+                <div class="substitutes-section">
+                    <h4 class="recipe-subtitle">
+                        <span>💡</span>
+                        Missing Ingredients? Try These
+                    </h4>
+                    <div class="substitutes-list" id="substitutesList"></div>
+                </div>
+                
+                <div class="recipe-actions">
+                    <button class="action-btn save-btn" id="saveRecipeBtn">
+                        <span>💾</span>
+                        Save Recipe
+                    </button>
+                    <button class="action-btn share-btn" id="shareRecipeBtn">
+                        <span>📤</span>
+                        Share
+                    </button>
+                    <button class="action-btn new-btn" id="newRecipeBtn">
+                        <span>🔄</span>
+                        New Recipe
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="recommendations" id="recommendations">
+        <div class="container">
+            <h3 class="section-title">
+                <span>💡</span>
+                You May Also Like
+            </h3>
+            <div class="recipe-cards" id="recommendationCards">
+                <!-- Cards will be generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Saved Recipes -->
+    <section class="saved-recipes" id="savedRecipes">
+        <div class="container">
+            <h3 class="section-title">
+                <span>❤️</span>
+                Your Saved Recipes
+            </h3>
+            <div class="saved-grid" id="savedGrid">
+                <!-- Saved recipes will be loaded here -->
+            </div>
+            <div class="empty-state" id="emptySavedState">
+                <span class="empty-icon">📚</span>
+                <p>No saved recipes yet</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message" id="toastMessage">Recipe saved!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with ❤️ | Smart Recipe Generator</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
